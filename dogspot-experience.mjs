@@ -144,11 +144,10 @@ export function createExperience(React,useState,caregivers,ui={}) {
       (canStart||paused||demo&&!demo.finished)&&text('Demostración con avances y fotos de referencia. Al terminar verás el resumen y podrás calificar el cuidado.',{fontSize:12,color:C.muted}),
       btn('Ver estado de '+nameOf(state),()=>state.set({screen:'tracking',trackingTab:'estado'}),{background:C.aqua,color:'#fff'}),
       btn('Historial y fotografías',()=>state.set({screen:'tracking',trackingTab:'actualizaciones'})),
-      h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}},btn('Mensaje a '+caregiver.name.split(' ')[0],()=>state.go('messages')),btn('Consultar a ABY',()=>state.go('assistant'))),
-      btn('Ver perfil de '+caregiver.name,()=>setShowProfile(!showProfile)),
+      h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}},btn('Mensaje a '+caregiver.name.split(' ')[0],()=>state.go('messages')),btn('Ver perfil de '+caregiver.name,()=>setShowProfile(!showProfile))),
+      btn('Emergencia',()=>open('emergency'),{background:'#fff0ef',color:'#a34242'}),
       showProfile&&card([h('img',{src:caregiver.photo==='ana'?'./ana-torres-wTL3UHn2.jpg':caregiver.photo,alt:caregiver.name,style:{width:70,height:70,objectFit:'cover',borderRadius:20}}),h('h3',{style:{fontSize:18,fontWeight:900,margin:'8px 0'}},caregiver.name),text(caregiver.bio),text(caregiver.experience,{fontWeight:800}),...caregiver.courses.map(course=>text('• '+course,{fontSize:12})),text(caregiver.training,{fontSize:10,color:C.muted})]),
-      state.active.status==='finalizado'&&btn(state.active.rated?'Ver mi calificación y resumen':'Calificar y comentar al cuidador',()=>state.go('summary')),
-      btn('Emergencia',()=>open('emergency'),{background:'#fff0ef',color:'#a34242'})));
+      state.active.status==='finalizado'&&btn(state.active.rated?'Ver mi calificación y resumen':'Calificar y comentar al cuidador',()=>state.go('summary'))));
   }
 
   function Assistant({open}) {
@@ -187,4 +186,5 @@ export function createExperience(React,useState,caregivers,ui={}) {
   }
   return {Tracking,Active,Assistant,Messages};
 }
+
 
