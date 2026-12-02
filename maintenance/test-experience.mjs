@@ -1,4 +1,6 @@
 import test from 'node:test';
+import vm from 'node:vm';
+import {caregivers as allCaregivers, isServiceDay, serviceHours} from '../dogspot-caregivers.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -81,10 +83,47 @@ test('completion notifications carry the pet species for the correct sound',()=>
   assert.equal(state.notifications[0].kind,'task-completed');assert.equal(state.notifications[0].species,'Perro');
 });
 
-test('two additional caregivers include full profiles, portraits and extended availability',()=>{
-  assert.equal(extraCaregivers.length,2);
-  assert.equal(new Set(extraCaregivers.map(c=>c.id)).size,2);
-  for(const caregiver of extraCaregivers){assert.ok(caregiver.bio&&caregiver.approach&&caregiver.training);assert.ok(caregiver.courses.length>=2);assert.equal(caregiver.availability.weekdays.length,7);assert.equal(caregiver.availability.start,'07:00');assert.equal(caregiver.availability.end,'23:00');assert.ok(readFileSync(new URL('../'+caregiver.photo,import.meta.url)).length>1000);}
+test('all five caregiver profiles offer the same Monday to Saturday hours', () => {
+  assert.equal(allCaregivers.length, 5);
+  assert.equal(new Set(allCaregivers.map(person => person.id)).size, 5);
+  for (const person of allCaregivers) {
+    assert.deepEqual(person.availability.weekdays, [1, 2, 3, 4, 5, 6]);
+    assert.equal(person.availability.start, '07:00');
+    assert.equal(person.availability.end, '23:00');
+    assert.ok(person.bio && person.approach && person.training && person.courses.length >= 2);
+    const portrait = person.photo === 'ana' ? 'ana-torres-wTL3UHn2.jpg' : person.photo;
+    assert.ok(readFileSync(new URL('../' + portrait, import.meta.url)).length > 1000);
+  }
+});
+
+test('published booking rules enforce opening hours, Sunday closure, and existing reservations', () => {
+  const root = new URL('../', import.meta.url);
+  const html = readFileSync(new URL('index.html', root), 'utf8');
+  const bundle = html.match(/src="\.\/(index-location-[a-f0-9]+\.js)"/)[1];
+  const app = readFileSync(new URL(bundle, root), 'utf8');
+  const start = app.indexOf('function _e(e){if(!/^');
+  const end = app.indexOf('function Oe(e){return e.trim()', start);
+  assert.ok(start >= 0 && end > start);
+  const context = vm.createContext({DogSpotIsServiceDay: isServiceDay, DogSpotHours: serviceHours});
+  vm.runInContext(app.slice(start, end), context);
+  const now = new Date('2026-11-30T10:00:00Z');
+  const saturday = {date:'2026-12-05', start:'07:00', end:'09:00'};
+  const late = {...saturday, start:'21:00', end:'23:00'};
+  const sunday = {...saturday, date:'2026-12-06'};
+  const monday = {...late, date:'2026-12-07'};
+  assert.equal(context.Ee([saturday, monday], 2, 8, 5, now), null);
+  assert.equal(context.Ee([late], 2, 8, 1, now), null);
+  assert.match(context.Ee([monday, sunday], 2, 8, 5, now), /domingo/i);
+  assert.match(context.Ee([{...saturday, start:'06:30'}], 2, 8, 1, now), /7:00/);
+  assert.match(context.Ee([{...late, end:'23:30'}], 2, 8, 1, now), /11:00/);
+  const booked = [{id:'occupied', caregiverId:'ana', sessions:[late], status:'confirmado'}];
+  for (const person of allCaregivers) {
+    assert.equal(context.De(person.id, person.availability, [saturday], booked), null);
+    assert.ok(context.De(person.id, person.availability, [sunday], []));
+    const overlap = context.De(person.id, person.availability, [late], booked);
+    if (person.id === 'ana') assert.match(overlap, /otra reserva/);
+    else assert.equal(overlap, null);
+  }
 });
 
 test('both additional profiles have three labelled example comments and a computed star average',()=>{

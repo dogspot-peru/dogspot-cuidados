@@ -1,9 +1,6 @@
 import {isExploration,canDemo,referencePhoto,validDemo,DEMO_INTERVAL_MS} from './dogspot-care-demo.mjs?v=registered-care-20261127';
 
-export const extraCaregivers = [
-  {id:'mariana',name:'Mariana Salazar',initials:'MS',photo:'./caregiver-mariana.jpg',courses:['Bienestar y manejo respetuoso de mascotas','Acompañamiento de mascotas en recuperación'],experience:'3 años de experiencia declarada',bio:'Acompañamiento paciente a domicilio, con atención a la alimentación, el descanso y las indicaciones de cada familia.',specialties:['Rutinas de alimentación','Recuperación y reposo','Comunicación con el dueño'],approach:'Organiza cada visita según la ficha de la mascota y comparte el avance de las actividades con fotografías y observaciones claras.',training:'Perfil académico. Certificados y experiencia pendientes de verificación.',availability:{weekdays:[0,1,2,3,4,5,6],start:'07:00',end:'23:00'}},
-  {id:'gabriel',name:'Gabriel Rojas',initials:'GR',photo:'./caregiver-gabriel.jpg',courses:['Cuidado y acompañamiento de mascotas mayores','Registro y comunicación de cuidados'],experience:'4 años de experiencia declarada',bio:'Cuidado atento de mascotas adultas y mayores, respetando sus tiempos, su comodidad y las instrucciones del propietario.',specialties:['Mascotas mayores','Higiene y comodidad','Cuidados indicados por el propietario'],approach:'Revisa las instrucciones antes de la visita, registra cada actividad y mantiene informado al dueño durante el cuidado.',training:'Perfil académico. Certificados y experiencia pendientes de verificación.',availability:{weekdays:[0,1,2,3,4,5,6],start:'07:00',end:'23:00'}}
-];
+export {extraCaregivers} from './dogspot-caregivers.mjs?v=ee06343498ff';
 
 // Illustrative reviews, labelled as examples by the existing profile UI.
 export const extraCaregiverReviews = [
@@ -146,7 +143,8 @@ export function createExperience(React,useState,caregivers,ui={}) {
       btn('Historial y fotografías',()=>state.set({screen:'tracking',trackingTab:'actualizaciones'})),
       h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}},btn('Mensaje a '+caregiver.name.split(' ')[0],()=>state.go('messages')),btn('Ver perfil de '+caregiver.name,()=>setShowProfile(!showProfile))),
       btn('Emergencia',()=>open('emergency'),{background:'#fff0ef',color:'#a34242'}),
-      showProfile&&card([h('img',{src:caregiver.photo==='ana'?'./ana-torres-wTL3UHn2.jpg':caregiver.photo,alt:caregiver.name,style:{width:70,height:70,objectFit:'cover',borderRadius:20}}),h('h3',{style:{fontSize:18,fontWeight:900,margin:'8px 0'}},caregiver.name),text(caregiver.bio),text(caregiver.experience,{fontWeight:800}),...caregiver.courses.map(course=>text('• '+course,{fontSize:12})),text(caregiver.training,{fontSize:10,color:C.muted})]),
+      showProfile&&ui.ProfileDetails&&h(ui.ProfileDetails,{caregiver,close:()=>setShowProfile(false)}),
+      showProfile&&!ui.ProfileDetails&&card([h('img',{src:caregiver.photo==='ana'?'./ana-torres-wTL3UHn2.jpg':caregiver.photo,alt:caregiver.name,style:{width:70,height:70,objectFit:'cover',borderRadius:20}}),h('h3',{style:{fontSize:18,fontWeight:900,margin:'8px 0'}},caregiver.name),text(caregiver.bio),text(caregiver.approach??caregiver.experience),...caregiver.courses.map(course=>text('• '+course,{fontSize:12})),text(caregiver.training,{fontSize:10,color:C.muted})]),
       state.active.status==='finalizado'&&btn(state.active.rated?'Ver mi calificación y resumen':'Calificar y comentar al cuidador',()=>state.go('summary'))));
   }
 
