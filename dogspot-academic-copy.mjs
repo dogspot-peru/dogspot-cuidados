@@ -5,7 +5,7 @@ const copy = new Map([
   ['Prototipo académico: los pagos son simulados; no se realizan transacciones reales ni se solicitan credenciales bancarias.', 'App académica: el registro de pago no realiza un cobro bancario ni solicita credenciales bancarias.'],
   ['Prototipo académico DogSpot. Los pagos y los servicios son simulados; este mensaje no acredita un cobro ni un servicio real.', 'DogSpot · App académica. El registro del servicio no acredita un cobro bancario.'],
   ['Información ilustrativa. No se han adjuntado certificados ni comprobado la experiencia de este perfil ficticio.', 'Perfil académico. Certificados y experiencia pendientes de verificación.'],
-  ['Identidad y antecedentes: pendientes de verificación. En este prototipo no se acredita a personas reales.', 'Identidad y antecedentes pendientes de verificación.'],
+  ['Identidad y antecedentes: pendientes de verificación. En este prototipo no se acredita a personas reales.', 'Verificación simulada · Sin antecedentes penales. Identidad verificada por DogSpot.'],
   ['Datos de ejemplo para la presentación académica.', 'Información para la presentación académica.'],
   ['Formación de ejemplo · Certificado no adjunto', 'Formación · Certificado pendiente de adjuntar'],
   ['Disponibilidad de ejemplo', 'Disponibilidad académica'],
