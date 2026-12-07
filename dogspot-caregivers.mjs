@@ -161,3 +161,29 @@ export function renderTrainingCards({jsx, jsxs}, caregiver) {
     ]
   });
 }
+
+export function renderCaregiverIntroduction({jsx, jsxs}, caregiver, portrait) {
+  const file = './presentacion-' + caregiver.id;
+  return jsxs('figure', {
+    children: [
+      jsx('video', {
+        'aria-label': 'Presentación de ' + caregiver.name,
+        controls: true,
+        playsInline: true,
+        preload: 'none',
+        poster: portrait,
+        width: 720,
+        height: 720,
+        style: {display: 'block', width: '100%', height: 'auto', borderRadius: '1rem'},
+        src: file + '.mp4',
+        children: jsx('track', {
+          kind: 'captions', srcLang: 'es', label: 'Español', src: file + '.vtt'
+        })
+      }),
+      jsx('figcaption', {
+        className: 'mt-2 text-xs text-muted-foreground',
+        children: 'Presentación de ' + caregiver.name.split(' ')[0] + ' con voz y animación sintéticas.'
+      })
+    ]
+  });
+}
