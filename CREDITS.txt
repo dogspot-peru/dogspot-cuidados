@@ -21,6 +21,10 @@ Son grabaciones genéricas para avisos de interfaz, no evidencias de las mascota
 PRESENTACIONES DE LOS CINCO CUIDADORES
 Las presentaciones recrean los retratos ilustrativos del repositorio con voces sintéticas en español. Guiones de DogSpot. Animación labial para la demostración académica con Wav2Lip (Prajwal y colaboradores): https://github.com/Rudrabha/Wav2Lip
 
+Movimiento de cabeza, cejas y mirada basado en puntos de seguimiento de los ejemplos de LivePortrait (KwaiVGI). Cada retrato tiene su propia animación de cuello y hombros. Cámara fija. Seguimiento facial y segmentación con MediaPipe (Google).
+https://github.com/KwaiVGI/LivePortrait/tree/main/assets/examples/driving
+https://github.com/google-ai-edge/mediapipe
+
 Voces de Lucía, Diego, Mariana y Gabriel con Piper. Modelos y fichas: https://huggingface.co/rhasspy/piper-voices/tree/main/es
 Ana: voz ef_dora de Kokoro-82M, de Hexgrad (modelo Apache 2.0): https://huggingface.co/hexgrad/Kokoro-82M
 Lucía: es_ES-sharvard-medium, voz F. Corpus Sharvard (CC BY 3.0): https://datashare.ed.ac.uk/handle/10283/574
